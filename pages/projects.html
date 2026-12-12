@@ -33,31 +33,43 @@
     <div class="project-list">
       <div class="project">
         <div>
-          <div class="project-title">Agentic Research Paper Chatbot</div>
-          <div class="project-desc">This repository combines automated document parsing with a conversational AI agent powered by Amazon Bedrock.</div>
+          <div class="project-title">Enterprise Knowledge Agent</div>
+          <div class="project-desc">Question answering over SEC 10-K filings. I built PySpark ingestion, hybrid search in Weaviate and a LangGraph loop that judges retrieved text and rewrites weak queries, with at most two retries. Evaluated with a 21-question set for correctness and groundedness, including an off-topic trap question.</div>
+          <div class="project-tools">PySpark · Weaviate · LangGraph · LangSmith · FastAPI · Docker</div>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/Agentic-ResearchPaperChatbot">View →</a>
+        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/enterprise-knowledge-agent">View →</a>
       </div>
       <div class="project">
         <div>
-          <div class="project-title">MLOps Experiment Tracker</div>
-          <div class="project-desc">Prototype for a lightweight, dependency-free alternative to MLflow for quick experiment tracking.</div>
+          <div class="project-title">DMTA Molecular Analysis Agent</div>
+          <div class="project-desc">An agent for drug discovery work that computes molecular properties and similarity, then pauses for a person to approve the draft before it is finalized. Approved runs and their reasoning traces are logged to MLflow.</div>
+          <div class="project-tools">LangGraph · GPT-4o · RDKit · MLflow · FastAPI · Docker</div>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/mlops-experiment-tracker">View →</a>
+        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/dmta-agent">View →</a>
       </div>
       <div class="project">
         <div>
-          <div class="project-title">Document Intelligence Project</div>
-          <div class="project-desc">This document intelligence implementation takes in questions using Streamlit and analyzes relevant documents using Langchain and Pinecone to deliver answers.</div>
+          <div class="project-title">DocSage Documentation Assistant</div>
+          <div class="project-desc">A documentation assistant that grades what it retrieves and rewrites weak queries before answering. Traced in LangSmith and Langfuse, with 95 offline tests (about 92% coverage) and nightly evaluations.</div>
+          <div class="project-tools">LangChain · LangGraph · LangSmith · Langfuse · pytest</div>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/document-intelligence-project">View →</a>
+        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/docsage">View →</a>
       </div>
       <div class="project">
         <div>
-          <div class="project-title">Batch Record MVPs</div>
-          <div class="project-desc">A growing collection of batch record analysis software I coded.</div>
+          <div class="project-title">ML Model Monitor</div>
+          <div class="project-desc">Detects drift in a credit-risk model and retrains it, over 44 simulated weeks with three injected kinds of drift. It retrained four times and partly recovered performance after concept drift (AUC about 0.75–0.81, from 0.86 at the start).</div>
+          <div class="project-tools">LightGBM · XGBoost · Evidently · MLflow · Streamlit · GitHub Actions</div>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/batch_record_mvp">View →</a>
+        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/ml-model-monitor">View →</a>
+      </div>
+      <div class="project">
+        <div>
+          <div class="project-title">expkit: Causal Inference Toolkit</div>
+          <div class="project-desc">Compares A/B testing, sequential testing, difference-in-differences and propensity matching on a simulation with a known true effect. In the non-randomized scenario, naive A/B overstated the effect about threefold, while difference-in-differences recovered it.</div>
+          <div class="project-tools">Python · SciPy · DoWhy · Plotly · pytest</div>
+        </div>
+        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/expkit">View →</a>
       </div>
     </div>
   </main>

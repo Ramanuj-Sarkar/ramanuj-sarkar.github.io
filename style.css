@@ -266,3 +266,45 @@ footer p {
 .hero p  { animation: fadeUp 0.55s ease both; animation-delay: 0.2s; }
 
 .page-content { animation: fadeUp 0.45s ease both; }
+
+/* ── PROJECT TOOLS AND RESUME LINK ── */
+.project-tools {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+
+.resume-link {
+  display: inline-block;
+  margin-top: 2.5rem;
+}
+
+/* ── PHONES ── */
+@media (max-width: 560px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+
+  .page-content {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project-link {
+    justify-self: start;
+  }
+}
