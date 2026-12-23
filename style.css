@@ -340,3 +340,38 @@ footer p {
 .demo th, .demo td { text-align: left; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--border); }
 .flow { padding-left: 1.25rem; margin-bottom: 1.25rem; }
 .demo .project-link { display: inline-block; }
+
+/* ── MODEL MONITOR ── */
+.mon-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 2rem; }
+.mon-controls label { font: 0.85rem 'DM Mono', monospace; min-width: 4.5rem; }
+.mon-controls input { flex: 1 1 220px; accent-color: #000; height: 28px; }
+.mon-controls button { cursor: pointer; margin: 0; }
+.mon-jumps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.mon-jumps button { font: 0.72rem 'DM Mono', monospace; padding: 0.4rem 0.6rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+.mon-jumps button:hover, .mon-jumps button[aria-pressed="true"] { border-color: var(--text); }
+.mon-status { border: 1px solid var(--text); padding: 1.25rem; margin-bottom: 1.5rem; }
+.mon-decision { min-height: 5.2rem; }
+.mon-decision strong { font-size: 1.3rem; font-weight: 500; }
+.mon-status dl { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.mon-status dt { font: 0.72rem 'DM Mono', monospace; color: var(--muted); }
+.mon-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font: 0.75rem 'DM Mono', monospace; max-width: none !important; }
+.mon-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.mon-key i { width: 8px; height: 8px; display: inline-block; }
+.k-dot { background: #000; border-radius: 50%; }
+.k-sq { background: #b3261e; }
+.k-hollow { border: 1.5px solid #555; border-radius: 50%; }
+.mon-key .k-line { width: 0; height: 14px; border-left: 1.5px dashed #000; }
+.mon-chart { position: relative; margin-bottom: 1.5rem; }
+.mon-chart figcaption { font-size: 1rem; }
+.mon-chart svg { display: block; width: 100%; cursor: pointer; touch-action: pan-y; }
+.mon-chart text { font: 11px 'DM Mono', monospace; fill: var(--muted); }
+.mon-chart .g { stroke: #e8e8e8; }
+.mon-chart .l { stroke: #b3261e; stroke-width: 1; }
+.mon-chart .r { stroke: #000; stroke-dasharray: 4 4; }
+.mon-chart .now, .mon-chart .cross { stroke: #999; }
+.mon-chart .p { fill: none; stroke: #000; stroke-width: 2; stroke-linejoin: round; }
+.mon-chart .d { fill: #000; }
+.mon-chart .b { fill: #b3261e; stroke: #fff; }
+.mon-chart .h { fill: #fff; stroke: #555; stroke-width: 1.5; }
+.mon-tip { position: absolute; top: 1.6rem; background: #000; color: #fff; font: 0.72rem 'DM Mono', monospace; padding: 0.3rem 0.5rem; pointer-events: none; white-space: nowrap; }
+@media (max-width: 560px) { .mon-status dl { grid-template-columns: 1fr 1fr; } .mon-status dl div:last-child { grid-column: 1 / -1; } .mon-decision { min-height: 8rem; } }

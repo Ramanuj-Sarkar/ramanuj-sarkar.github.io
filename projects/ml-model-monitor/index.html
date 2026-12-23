@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Model Monitor — Ramanuj Sarkar</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header>
+    <a class="nav-logo" href="/index.html">RS</a>
+    <nav>
+      <a href="/pages/projects.html" class="active">Projects</a>
+      <a href="/pages/about.html">About</a>
+      <a href="/pages/contact.html">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <a href="https://github.com/Ramanuj-Sarkar" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/ramanuj-sarkar/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-content wide demo">
+    <a class="back" href="/pages/projects.html">← Projects</a>
+    <h2>ML Model Monitor</h2>
+    <p>A credit-risk model runs for 44 simulated weeks while three kinds of drift are injected. Move through the weeks to see what the monitor could see at the time, and when it decided to retrain.</p>
+
+    <div class="mon-controls">
+      <button id="play" class="project-link primary" type="button">Play from week 1</button>
+      <label for="week">Week <output id="wk" for="week">44</output></label>
+      <input id="week" type="range" min="1" max="44" value="44" />
+    </div>
+    <div class="mon-jumps" aria-label="Jump to a key week">
+      <button type="button" data-w="11">11: credit use shifts</button>
+      <button type="button" data-w="21">21: dependents shift</button>
+      <button type="button" data-w="31">31: hidden change starts</button>
+      <button type="button" data-w="34">34: the monitor notices</button>
+      <button type="button" data-w="40">40: second retrain</button>
+    </div>
+
+    <div class="mon-status">
+      <div class="mon-decision"><strong id="dec"></strong><p id="why"></p></div>
+      <dl>
+        <div><dt>Model in use</dt><dd id="s-v"></dd></div>
+        <div><dt>Latest known AUC</dt><dd id="s-a"></dd></div>
+        <div><dt>What was injected</dt><dd id="s-e"></dd></div>
+      </dl>
+    </div>
+
+    <p class="mon-key"><span><i class="k-dot"></i>Normal week</span><span><i class="k-sq"></i>Threshold crossed</span><span><i class="k-hollow"></i>Labels not in yet</span><span><i class="k-line"></i>Retrain</span></p>
+    <div id="charts"></div>
+
+    <details class="project-details"><summary>View the data as a table</summary>
+      <div class="table-wrap"><table><thead><tr><th>Week</th><th>Model</th><th>AUC</th><th>Highest feature PSI</th><th>Dependents share change</th><th>Decision</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </details>
+
+    <h3>How it works</h3>
+    <ol class="flow">
+      <li>Each week, compare 2,500 new borrower records with the original training data</li>
+      <li>Two weeks later, when the true outcomes arrive, measure the model's AUC</li>
+      <li>Retrain if a threshold is crossed and the last retrain was at least six weeks ago</li>
+    </ol>
+    <p>Input checks caught the first two shifts right away. They stayed quiet for the third, because the inputs looked the same and only their link to defaults had changed. Only the delayed outcomes revealed it, three weeks later.</p>
+    <p>These are saved results from a full run of the Python pipeline, using LightGBM, Evidently and MLflow. The data is a public credit dataset, and the weeks are simulated.</p>
+    <a class="project-link" href="https://github.com/Ramanuj-Sarkar/ml-model-monitor">GitHub →</a>
+  </main>
+
+  <script>
+    const D=[{"w":1,"v":1,"auc":0.873,"psi":0.019,"cat":0.9,"pred":0.011,"d":"ok","to":null,"why":""},{"w":2,"v":1,"auc":0.895,"psi":0.011,"cat":2.1,"pred":0.01,"d":"ok","to":null,"why":""},{"w":3,"v":1,"auc":0.859,"psi":0.009,"cat":0.8,"pred":0.014,"d":"ok","to":null,"why":""},{"w":4,"v":1,"auc":0.867,"psi":0.015,"cat":1.2,"pred":0.011,"d":"ok","to":null,"why":""},{"w":5,"v":1,"auc":0.847,"psi":0.014,"cat":1.4,"pred":0.014,"d":"ok","to":null,"why":""},{"w":6,"v":1,"auc":0.86,"psi":0.01,"cat":1.3,"pred":0.01,"d":"ok","to":null,"why":""},{"w":7,"v":1,"auc":0.883,"psi":0.022,"cat":0.7,"pred":0.011,"d":"ok","to":null,"why":""},{"w":8,"v":1,"auc":0.875,"psi":0.013,"cat":1.1,"pred":0.016,"d":"ok","to":null,"why":""},{"w":9,"v":1,"auc":0.86,"psi":0.012,"cat":0.8,"pred":0.005,"d":"ok","to":null,"why":""},{"w":10,"v":1,"auc":0.859,"psi":0.013,"cat":0.6,"pred":0.011,"d":"ok","to":null,"why":""},{"w":11,"v":1,"auc":0.871,"psi":4.808,"cat":2.4,"pred":0.066,"d":"retrain","to":2,"why":"psi"},{"w":12,"v":2,"auc":0.873,"psi":4.781,"cat":3.0,"pred":0.073,"d":"wait","to":null,"why":"psi"},{"w":13,"v":2,"auc":0.849,"psi":4.79,"cat":1.3,"pred":0.066,"d":"wait","to":null,"why":"psi"},{"w":14,"v":2,"auc":0.853,"psi":4.817,"cat":1.1,"pred":0.076,"d":"wait","to":null,"why":"psi"},{"w":15,"v":2,"auc":0.833,"psi":0.013,"cat":1.0,"pred":0.014,"d":"ok","to":null,"why":""},{"w":16,"v":2,"auc":0.857,"psi":0.009,"cat":2.2,"pred":0.008,"d":"ok","to":null,"why":""},{"w":17,"v":2,"auc":0.865,"psi":0.013,"cat":1.5,"pred":0.009,"d":"ok","to":null,"why":""},{"w":18,"v":2,"auc":0.882,"psi":0.01,"cat":0.7,"pred":0.005,"d":"ok","to":null,"why":""},{"w":19,"v":2,"auc":0.871,"psi":0.015,"cat":0.9,"pred":0.007,"d":"ok","to":null,"why":""},{"w":20,"v":2,"auc":0.858,"psi":0.026,"cat":1.8,"pred":0.008,"d":"ok","to":null,"why":""},{"w":21,"v":2,"auc":0.845,"psi":0.01,"cat":46.4,"pred":0.017,"d":"retrain","to":3,"why":"cat"},{"w":22,"v":3,"auc":0.876,"psi":0.014,"cat":47.9,"pred":0.011,"d":"wait","to":null,"why":"cat"},{"w":23,"v":3,"auc":0.867,"psi":0.013,"cat":47.0,"pred":0.008,"d":"wait","to":null,"why":"cat"},{"w":24,"v":3,"auc":0.857,"psi":0.012,"cat":46.9,"pred":0.02,"d":"wait","to":null,"why":"cat"},{"w":25,"v":3,"auc":0.815,"psi":0.018,"cat":1.4,"pred":0.01,"d":"ok","to":null,"why":""},{"w":26,"v":3,"auc":0.86,"psi":0.012,"cat":1.1,"pred":0.004,"d":"ok","to":null,"why":""},{"w":27,"v":3,"auc":0.868,"psi":0.011,"cat":0.5,"pred":0.012,"d":"ok","to":null,"why":""},{"w":28,"v":3,"auc":0.842,"psi":0.013,"cat":1.8,"pred":0.01,"d":"ok","to":null,"why":""},{"w":29,"v":3,"auc":0.858,"psi":0.014,"cat":1.2,"pred":0.016,"d":"ok","to":null,"why":""},{"w":30,"v":3,"auc":0.866,"psi":0.015,"cat":2.4,"pred":0.004,"d":"ok","to":null,"why":""},{"w":31,"v":3,"auc":0.751,"psi":0.015,"cat":0.6,"pred":0.006,"d":"ok","to":null,"why":""},{"w":32,"v":3,"auc":0.691,"psi":0.016,"cat":2.0,"pred":0.01,"d":"ok","to":null,"why":""},{"w":33,"v":3,"auc":0.75,"psi":0.014,"cat":1.0,"pred":0.005,"d":"ok","to":null,"why":""},{"w":34,"v":3,"auc":0.707,"psi":0.019,"cat":2.8,"pred":0.012,"d":"retrain","to":4,"why":"auc"},{"w":35,"v":4,"auc":0.709,"psi":0.011,"cat":0.8,"pred":0.006,"d":"wait","to":null,"why":"auc"},{"w":36,"v":4,"auc":0.687,"psi":0.013,"cat":1.8,"pred":0.007,"d":"wait","to":null,"why":"auc"},{"w":37,"v":4,"auc":0.706,"psi":0.019,"cat":0.5,"pred":0.012,"d":"wait","to":null,"why":"auc"},{"w":38,"v":4,"auc":0.769,"psi":0.015,"cat":0.9,"pred":0.006,"d":"wait","to":null,"why":"auc"},{"w":39,"v":4,"auc":0.738,"psi":0.015,"cat":1.0,"pred":0.011,"d":"wait","to":null,"why":"auc"},{"w":40,"v":4,"auc":0.734,"psi":0.014,"cat":2.2,"pred":0.006,"d":"retrain","to":5,"why":"auc"},{"w":41,"v":5,"auc":0.814,"psi":0.015,"cat":1.3,"pred":0.006,"d":"wait","to":null,"why":"auc"},{"w":42,"v":5,"auc":0.779,"psi":0.016,"cat":1.0,"pred":0.004,"d":"wait","to":null,"why":"auc"},{"w":43,"v":5,"auc":0.796,"psi":0.017,"cat":1.2,"pred":0.013,"d":"wait","to":null,"why":"auc"},{"w":44,"v":5,"auc":0.749,"psi":0.013,"cat":1.3,"pred":0.004,"d":"ok","to":null,"why":""}], BASE={"1": 0.861, "2": 0.856, "3": 0.842, "4": 0.85, "5": 0.802}, LAG=2;
+    const $=i=>document.getElementById(i), slider=$('week'), charts=$('charts');
+    let week=44, timer=null;
+    const DEC={ok:'No action',retrain:'Retrain',wait:'Flagged, but waiting'};
+    const WHY={psi:r=>`Credit utilization has moved far from the training data (PSI ${r.psi.toFixed(2)}, limit 0.2).`,
+      cat:r=>`The mix of dependents changed by ${r.cat.toFixed(0)} percentage points (limit 3).`,
+      auc:()=>'Average AUC over the latest three known weeks is at least 0.05 below its baseline.'};
+    const inj=w=>w>=11&&w<=14?'Credit utilization raised':w>=21&&w<=24?'Number of dependents reshuffled':w>=31?'High utilization no longer predicts default':'Nothing';
+    const C=[
+      {k:'auc',t:'AUC, known two weeks late (red: 0.05 or more below baseline)',lo:.6,hi:1,ticks:[.6,.8,1],f:v=>v.toFixed(2),bad:()=>false},
+      {k:'psi',t:'Largest shift in a numeric feature (PSI)',lo:0,hi:5,ticks:[0,2.5,5],lim:.2,ll:'limit 0.2',f:v=>v.toFixed(2),bad:r=>r.psi>.2},
+      {k:'cat',t:'Change in the mix of dependents (percentage points)',lo:0,hi:50,ticks:[0,25,50],lim:3,ll:'limit 3',f:v=>v.toFixed(1),bad:r=>r.why==='cat'}];
+    C[0].bad=r=>BASE[r.v]-r.auc>=.05;
+    const H=170,L=40,Rt=14,T=14,Bm=24;
+    charts.innerHTML=C.map((c,i)=>`<figure class="mon-chart"><figcaption>${c.t}</figcaption><svg role="img" aria-label="${c.t}, by week. Values are in the table below."></svg><div class="mon-tip" hidden></div></figure>`).join('');
+    const figs=[...charts.children];
+    function draw(){
+      figs.forEach((fig,i)=>{
+        const c=C[i],svg=fig.querySelector('svg'),W=fig.clientWidth;
+        const x=w=>L+(w-1)/43*(W-L-Rt), y=v=>T+(c.hi-v)/(c.hi-c.lo)*(H-T-Bm);
+        svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('height',H);
+        let s='';
+        c.ticks.forEach(v=>s+=`<line class="g" x1="${L}" x2="${W-Rt}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+        [1,11,21,31,44].forEach(w=>s+=`<text x="${x(w)}" y="${H-6}" text-anchor="middle">${w}</text>`);
+        const vis=D.filter(r=>r.w<=week), known=c.k==='auc'?vis.filter(r=>r.w<=week-LAG):vis;
+        vis.filter(r=>r.d==='retrain').forEach(r=>{s+=`<line class="r" x1="${x(r.w)}" x2="${x(r.w)}" y1="${T}" y2="${H-Bm}"/>`;if(i===0)s+=`<text x="${x(r.w)-5}" y="${T+9}" text-anchor="end">v${r.to}</text>`;});
+        if(c.lim!==undefined)s+=`<line class="l" x1="${L}" x2="${W-Rt}" y1="${y(c.lim)}" y2="${y(c.lim)}"/><text x="${L+4}" y="${y(c.lim)-7}">${c.ll}</text>`;
+        if(known.length)s+=`<polyline class="p" points="${known.map(r=>x(r.w)+','+y(r[c.k])).join(' ')}"/>`;
+        known.forEach(r=>{const X=x(r.w),Y=y(r[c.k]);s+=c.bad(r)?`<rect class="b" x="${X-4}" y="${Y-4}" width="8" height="8"/>`:`<circle class="d" cx="${X}" cy="${Y}" r="2.5"/>`;});
+        if(c.k==='auc')vis.filter(r=>r.w>week-LAG).forEach(r=>s+=`<circle class="h" cx="${x(r.w)}" cy="${y(.64)}" r="4"/>`);
+        s+=`<line class="now" x1="${x(week)}" x2="${x(week)}" y1="${T}" y2="${H-Bm}"/><line class="cross" y1="${T}" y2="${H-Bm}" visibility="hidden"/>`;
+        svg.innerHTML=s; fig._x=x;
+      });
+    }
+    function at(fig,e){const b=fig.querySelector('svg').getBoundingClientRect();return Math.max(1,Math.min(44,Math.round((e.clientX-b.left-L)/(b.width-L-Rt)*43)+1));}
+    figs.forEach((fig,i)=>{
+      const svg=fig.querySelector('svg'),tip=fig.querySelector('.mon-tip');
+      svg.onpointermove=e=>{const w=at(fig,e),l=svg.querySelector('.cross'),X=fig._x(w);if(w>week){tip.hidden=true;l.setAttribute('visibility','hidden');return;}
+        const r=D[w-1],c=C[i];tip.textContent=`Week ${w}: `+(c.k==='auc'&&w>week-LAG?'labels not in yet':c.f(r[c.k]))+` · model v${r.v}`;tip.hidden=false;
+        l.setAttribute('x1',X);l.setAttribute('x2',X);l.setAttribute('visibility','visible');
+        tip.style.left=Math.max(0,Math.min(fig.clientWidth-tip.offsetWidth,X-tip.offsetWidth/2))+'px';};
+      svg.onpointerleave=()=>{tip.hidden=true;svg.querySelector('.cross').setAttribute('visibility','hidden');};
+      svg.onclick=e=>{stop();set(at(fig,e));};
+    });
+    function set(w){
+      week=w;slider.value=w;$('wk').textContent=w;slider.setAttribute('aria-valuetext','Week '+w);
+      const r=D[w-1],k=D[w-1-LAG];
+      $('dec').textContent=DEC[r.d]+(r.to?`: v${r.to} replaces v${r.v} next week`:'');
+      $('why').textContent=(r.why?WHY[r.why](r):'Every check the monitor can run this week is within its limits.')+(r.d==='wait'?' Retrained less than six weeks ago, so it holds off.':'');
+      $('s-v').textContent='v'+r.v;$('s-a').textContent=k?`${k.auc.toFixed(2)} (week ${k.w})`:'None yet';$('s-e').textContent=inj(w);
+      document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));
+      draw();
+    }
+    function label(){$('play').textContent=timer?'Pause':week>=44?'Play from week 1':'Play';}
+    function stop(){clearInterval(timer);timer=null;label();}
+    $('play').onclick=()=>{if(timer)return stop();if(week>=44)set(1);timer=setInterval(()=>{if(week>=44)return stop();set(week+1);},450);label();};
+    slider.oninput=()=>{const w=+slider.value;set(w);stop();};
+    document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{set(+b.dataset.w);stop();});
+    $('tb').innerHTML=D.map(r=>`<tr><td>${r.w}</td><td>v${r.v}</td><td>${r.auc.toFixed(3)}</td><td>${r.psi.toFixed(3)}</td><td>${r.cat.toFixed(1)}</td><td>${DEC[r.d]}</td></tr>`).join('');
+    new ResizeObserver(draw).observe(charts);
+    set(44);
+  </script>
+
+  <footer>
+    <p>2026 Ramanuj Sarkar</p>
+    <p>Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC-BY-SA 4.0</a></p>
+  </footer>
+
+</body>
+</html>
