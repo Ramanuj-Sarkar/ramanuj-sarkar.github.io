@@ -308,3 +308,90 @@ footer p {
     justify-self: start;
   }
 }
+
+
+/* ── PROJECT CARDS ── */
+.page-content.wide { max-width: 980px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; align-items: start; }
+.project-card { border: 1px solid var(--border); transition: border-color 0.15s; }
+.project-card:hover, .project-card:focus-within { border-color: var(--text); }
+.project-thumb { display: block; color: var(--text); background: #f6f6f6; border-bottom: 1px solid var(--border); }
+.project-thumb svg { display: block; width: 100%; height: 150px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.project-body { padding: 1.25rem; }
+.project-title a { color: inherit; text-decoration: none; }
+.project-title a:hover { text-decoration: underline; }
+.project-actions { display: flex; gap: 0.6rem; margin: 0.9rem 0; }
+.project-link.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.project-link.primary:hover { background: var(--bg); color: var(--text); }
+.project-details summary { font-family: 'DM Mono', monospace; font-size: 0.75rem; cursor: pointer; }
+.project-details p { font-size: 1rem; margin-top: 0.6rem; }
+.project-details .project-tools { font-size: 0.72rem; }
+
+/* ── DEMO PAGES ── */
+.demo > p, .demo section > p { max-width: 640px; margin-bottom: 1.25rem; }
+.demo h2 { margin: 0.5rem 0 1rem; }
+.demo h3 { font-weight: 500; margin: 3rem 0 0.75rem; }
+.back { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+.switch { display: flex; flex-wrap: wrap; margin: 2rem 0 1.25rem; }
+.switch button { font: 0.8rem 'DM Mono', monospace; padding: 0.6rem 1rem; border: 1px solid var(--text); background: var(--bg); color: var(--text); cursor: pointer; }
+.switch button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+.demo table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.demo th, .demo td { text-align: left; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--border); }
+.flow { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+.demo .project-link { display: inline-block; }
+
+/* ── MODEL MONITOR ── */
+.mon-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 2rem; }
+.mon-controls label { font: 0.85rem 'DM Mono', monospace; min-width: 4.5rem; }
+.mon-controls input { flex: 1 1 220px; accent-color: #000; height: 28px; }
+.mon-controls button { cursor: pointer; margin: 0; }
+.mon-jumps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.mon-jumps button { font: 0.72rem 'DM Mono', monospace; padding: 0.4rem 0.6rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+.mon-jumps button:hover, .mon-jumps button[aria-pressed="true"] { border-color: var(--text); }
+.mon-status { border: 1px solid var(--text); padding: 1.25rem; margin-bottom: 1.5rem; }
+.mon-decision { min-height: 5.2rem; }
+.mon-decision strong { font-size: 1.3rem; font-weight: 500; }
+.mon-status dl { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.mon-status dt { font: 0.72rem 'DM Mono', monospace; color: var(--muted); }
+.mon-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font: 0.75rem 'DM Mono', monospace; max-width: none !important; }
+.mon-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.mon-key i { width: 8px; height: 8px; display: inline-block; }
+.k-dot { background: #000; border-radius: 50%; }
+.k-sq { background: #b3261e; }
+.k-hollow { border: 1.5px solid #555; border-radius: 50%; }
+.mon-key .k-line { width: 0; height: 14px; border-left: 1.5px dashed #000; }
+.mon-chart { position: relative; margin-bottom: 1.5rem; }
+.mon-chart figcaption { font-size: 1rem; }
+.mon-chart svg { display: block; width: 100%; cursor: pointer; touch-action: pan-y; }
+.mon-chart text { font: 11px 'DM Mono', monospace; fill: var(--muted); }
+.mon-chart .g { stroke: #e8e8e8; }
+.mon-chart .l { stroke: #b3261e; stroke-width: 1; }
+.mon-chart .r { stroke: #000; stroke-dasharray: 4 4; }
+.mon-chart .now, .mon-chart .cross { stroke: #999; }
+.mon-chart .p { fill: none; stroke: #000; stroke-width: 2; stroke-linejoin: round; }
+.mon-chart .d { fill: #000; }
+.mon-chart .b { fill: #b3261e; stroke: #fff; }
+.mon-chart .h { fill: #fff; stroke: #555; stroke-width: 1.5; }
+.mon-tip { position: absolute; top: 1.6rem; background: #000; color: #fff; font: 0.72rem 'DM Mono', monospace; padding: 0.3rem 0.5rem; pointer-events: none; white-space: nowrap; }
+@media (max-width: 560px) { .mon-status dl { grid-template-columns: 1fr 1fr; } .mon-status dl div:last-child { grid-column: 1 / -1; } .mon-decision { min-height: 8rem; } }
+
+/* ── EXPKIT DASHBOARDS ── */
+.dash .switch { gap: 0; justify-content: flex-start; order: 0; margin: 1.25rem 0 1.75rem; }
+.dash .switch a { padding: 0.6rem 1rem; border: 1px solid var(--text); text-transform: none; font-size: 0.8rem; letter-spacing: 0; }
+.dash .switch a + a { border-left: 0; }
+.dash .switch a[aria-current] { background: var(--text); color: var(--bg); }
+.dash-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+.dash-tabs button { font: 0.8rem 'DM Mono', monospace; padding: 0.6rem 0; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; }
+.dash-tabs button:hover { color: var(--text); }
+.dash-tabs button[aria-selected="true"] { color: var(--text); border-color: var(--text); }
+.dash-block { padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+.dash-block h3 { margin: 0 0 0.5rem; }
+.dash-text { color: var(--muted); max-width: 640px; font-size: 1.05rem; }
+.dash-text b { color: var(--text); font-weight: 500; }
+.dash-text p + p, .dash-text ul { margin-top: 0.6rem; }
+.dash-text ul { padding-left: 1.25rem; }
+.dash-text .warn { color: #b3261e; }
+.demo .dash-note { font: 0.75rem/1.6 'DM Mono', monospace; color: var(--muted); margin: 0; }
+.demo > .dash-note { margin-top: 1.5rem; }
+.dash-chart { height: 380px; }
