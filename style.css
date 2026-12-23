@@ -375,3 +375,23 @@ footer p {
 .mon-chart .h { fill: #fff; stroke: #555; stroke-width: 1.5; }
 .mon-tip { position: absolute; top: 1.6rem; background: #000; color: #fff; font: 0.72rem 'DM Mono', monospace; padding: 0.3rem 0.5rem; pointer-events: none; white-space: nowrap; }
 @media (max-width: 560px) { .mon-status dl { grid-template-columns: 1fr 1fr; } .mon-status dl div:last-child { grid-column: 1 / -1; } .mon-decision { min-height: 8rem; } }
+
+/* ── EXPKIT DASHBOARDS ── */
+.dash .switch { gap: 0; justify-content: flex-start; order: 0; margin: 1.25rem 0 1.75rem; }
+.dash .switch a { padding: 0.6rem 1rem; border: 1px solid var(--text); text-transform: none; font-size: 0.8rem; letter-spacing: 0; }
+.dash .switch a + a { border-left: 0; }
+.dash .switch a[aria-current] { background: var(--text); color: var(--bg); }
+.dash-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+.dash-tabs button { font: 0.8rem 'DM Mono', monospace; padding: 0.6rem 0; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; }
+.dash-tabs button:hover { color: var(--text); }
+.dash-tabs button[aria-selected="true"] { color: var(--text); border-color: var(--text); }
+.dash-block { padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+.dash-block h3 { margin: 0 0 0.5rem; }
+.dash-text { color: var(--muted); max-width: 640px; font-size: 1.05rem; }
+.dash-text b { color: var(--text); font-weight: 500; }
+.dash-text p + p, .dash-text ul { margin-top: 0.6rem; }
+.dash-text ul { padding-left: 1.25rem; }
+.dash-text .warn { color: #b3261e; }
+.demo .dash-note { font: 0.75rem/1.6 'DM Mono', monospace; color: var(--muted); margin: 0; }
+.demo > .dash-note { margin-top: 1.5rem; }
+.dash-chart { height: 380px; }
