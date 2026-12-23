@@ -308,3 +308,35 @@ footer p {
     justify-self: start;
   }
 }
+
+
+/* ── PROJECT CARDS ── */
+.page-content.wide { max-width: 980px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; align-items: start; }
+.project-card { border: 1px solid var(--border); transition: border-color 0.15s; }
+.project-card:hover, .project-card:focus-within { border-color: var(--text); }
+.project-thumb { display: block; color: var(--text); background: #f6f6f6; border-bottom: 1px solid var(--border); }
+.project-thumb svg { display: block; width: 100%; height: 150px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.project-body { padding: 1.25rem; }
+.project-title a { color: inherit; text-decoration: none; }
+.project-title a:hover { text-decoration: underline; }
+.project-actions { display: flex; gap: 0.6rem; margin: 0.9rem 0; }
+.project-link.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.project-link.primary:hover { background: var(--bg); color: var(--text); }
+.project-details summary { font-family: 'DM Mono', monospace; font-size: 0.75rem; cursor: pointer; }
+.project-details p { font-size: 1rem; margin-top: 0.6rem; }
+.project-details .project-tools { font-size: 0.72rem; }
+
+/* ── DEMO PAGES ── */
+.demo > p, .demo section > p { max-width: 640px; margin-bottom: 1.25rem; }
+.demo h2 { margin: 0.5rem 0 1rem; }
+.demo h3 { font-weight: 500; margin: 3rem 0 0.75rem; }
+.back { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+.switch { display: flex; flex-wrap: wrap; margin: 2rem 0 1.25rem; }
+.switch button { font: 0.8rem 'DM Mono', monospace; padding: 0.6rem 1rem; border: 1px solid var(--text); background: var(--bg); color: var(--text); cursor: pointer; }
+.switch button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+.demo table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.demo th, .demo td { text-align: left; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--border); }
+.flow { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+.demo .project-link { display: inline-block; }

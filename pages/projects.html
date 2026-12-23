@@ -26,51 +26,87 @@
     </div>
   </header>
 
-  <main class="page-content">
+  <main class="page-content wide">
     <p class="section-label">Projects</p>
     <h2>Things I've built.</h2>
 
-    <div class="project-list">
-      <div class="project">
-        <div>
-          <div class="project-title">Enterprise Knowledge Agent</div>
-          <div class="project-desc">Question answering over SEC 10-K filings. I built PySpark ingestion, hybrid search in Weaviate and a LangGraph loop that judges retrieved text and rewrites weak queries, with at most two retries. Evaluated with a 21-question set for correctness and groundedness, including an off-topic trap question.</div>
-          <div class="project-tools">PySpark · Weaviate · LangGraph · LangSmith · FastAPI · Docker</div>
+    <div class="project-grid">
+      <article class="project-card">
+        <a class="project-thumb" href="/projects/expkit/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 120"><path d="M120 20v82" stroke-dasharray="4 5"/><path d="M150 34h50M100 58h34M108 82h42"/><g fill="currentColor"><circle cx="175" cy="34" r="4"/><circle cx="117" cy="58" r="4"/><circle cx="129" cy="82" r="4"/></g></svg></a>
+        <div class="project-body">
+          <h3 class="project-title"><a href="/projects/expkit/">expkit: Causal Inference Toolkit</a></h3>
+          <p class="project-desc">Four ways to measure an effect, scored against the truth</p>
+          <div class="project-actions">
+            <a class="project-link primary" href="/projects/expkit/">Try it →</a>
+            <a class="project-link" href="https://github.com/Ramanuj-Sarkar/expkit">GitHub →</a>
+          </div>
+          <details class="project-details">
+            <summary>Details</summary>
+            <p>Compares A/B testing, sequential testing, difference-in-differences and propensity matching on a simulation with a known true effect. In the non-randomized scenario, naive A/B overstated the effect about threefold, while difference-in-differences recovered it.</p>
+            <p class="project-tools">Python · SciPy · DoWhy · Plotly · pytest</p>
+          </details>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/enterprise-knowledge-agent">View →</a>
-      </div>
-      <div class="project">
-        <div>
-          <div class="project-title">DMTA Molecular Analysis Agent</div>
-          <div class="project-desc">An agent for drug discovery work that computes molecular properties and similarity, then pauses for a person to approve the draft before it is finalized. Approved runs and their reasoning traces are logged to MLflow.</div>
-          <div class="project-tools">LangGraph · GPT-4o · RDKit · MLflow · FastAPI · Docker</div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="https://github.com/Ramanuj-Sarkar/enterprise-knowledge-agent" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 120"><path d="M40 30h50v60H40zM52 45h26M52 57h26M52 69h16"/><circle cx="165" cy="55" r="22"/><path d="M181 71l18 18M100 60h32"/></svg></a>
+        <div class="project-body">
+          <h3 class="project-title"><a href="https://github.com/Ramanuj-Sarkar/enterprise-knowledge-agent">Enterprise Knowledge Agent</a></h3>
+          <p class="project-desc">Question answering over SEC 10-K filings</p>
+          <div class="project-actions">
+            <a class="project-link" href="https://github.com/Ramanuj-Sarkar/enterprise-knowledge-agent">GitHub →</a>
+          </div>
+          <details class="project-details">
+            <summary>Details</summary>
+            <p>Question answering over SEC 10-K filings. I built PySpark ingestion, hybrid search in Weaviate and a LangGraph loop that judges retrieved text and rewrites weak queries, with at most two retries. Evaluated with a 21-question set for correctness and groundedness, including an off-topic trap question.</p>
+            <p class="project-tools">PySpark · Weaviate · LangGraph · LangSmith · FastAPI · Docker</p>
+          </details>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/dmta-agent">View →</a>
-      </div>
-      <div class="project">
-        <div>
-          <div class="project-title">DocSage Documentation Assistant</div>
-          <div class="project-desc">A documentation assistant that grades what it retrieves and rewrites weak queries before answering. Traced in LangSmith and Langfuse, with 95 offline tests (about 92% coverage) and nightly evaluations.</div>
-          <div class="project-tools">LangChain · LangGraph · LangSmith · Langfuse · pytest</div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="https://github.com/Ramanuj-Sarkar/dmta-agent" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 120"><path d="M120 25l30 17v35l-30 17-30-17V42zM150 42l28-16M90 77L62 93M120 36l20 12v23"/></svg></a>
+        <div class="project-body">
+          <h3 class="project-title"><a href="https://github.com/Ramanuj-Sarkar/dmta-agent">DMTA Molecular Analysis Agent</a></h3>
+          <p class="project-desc">Drug discovery agent with a human approval step</p>
+          <div class="project-actions">
+            <a class="project-link" href="https://github.com/Ramanuj-Sarkar/dmta-agent">GitHub →</a>
+          </div>
+          <details class="project-details">
+            <summary>Details</summary>
+            <p>An agent for drug discovery work that computes molecular properties and similarity, then pauses for a person to approve the draft before it is finalized. Approved runs and their reasoning traces are logged to MLflow.</p>
+            <p class="project-tools">LangGraph · GPT-4o · RDKit · MLflow · FastAPI · Docker</p>
+          </details>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/docsage">View →</a>
-      </div>
-      <div class="project">
-        <div>
-          <div class="project-title">ML Model Monitor</div>
-          <div class="project-desc">Detects drift in a credit-risk model and retrains it, over 44 simulated weeks with three injected kinds of drift. It retrained four times and partly recovered performance after concept drift (AUC about 0.75–0.81, from 0.86 at the start).</div>
-          <div class="project-tools">LightGBM · XGBoost · Evidently · MLflow · Streamlit · GitHub Actions</div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="https://github.com/Ramanuj-Sarkar/docsage" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 120"><circle cx="50" cy="60" r="13"/><circle cx="120" cy="60" r="13"/><circle cx="190" cy="60" r="13"/><path d="M63 60h44M133 60h44M120 47C120 15 50 15 50 47"/></svg></a>
+        <div class="project-body">
+          <h3 class="project-title"><a href="https://github.com/Ramanuj-Sarkar/docsage">DocSage Documentation Assistant</a></h3>
+          <p class="project-desc">Documentation assistant that checks what it retrieves</p>
+          <div class="project-actions">
+            <a class="project-link" href="https://github.com/Ramanuj-Sarkar/docsage">GitHub →</a>
+          </div>
+          <details class="project-details">
+            <summary>Details</summary>
+            <p>A documentation assistant that grades what it retrieves and rewrites weak queries before answering. Traced in LangSmith and Langfuse, with 95 offline tests (about 92% coverage) and nightly evaluations.</p>
+            <p class="project-tools">LangChain · LangGraph · LangSmith · Langfuse · pytest</p>
+          </details>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/ml-model-monitor">View →</a>
-      </div>
-      <div class="project">
-        <div>
-          <div class="project-title">expkit: Causal Inference Toolkit</div>
-          <div class="project-desc">Compares A/B testing, sequential testing, difference-in-differences and propensity matching on a simulation with a known true effect. In the non-randomized scenario, naive A/B overstated the effect about threefold, while difference-in-differences recovered it.</div>
-          <div class="project-tools">Python · SciPy · DoWhy · Plotly · pytest</div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="https://github.com/Ramanuj-Sarkar/ml-model-monitor" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 120"><path d="M35 95h170M35 95V22M40 38l35 4 25 28 22-20 28 26 20-22 32 6"/><path d="M35 62h170" stroke-dasharray="4 5"/></svg></a>
+        <div class="project-body">
+          <h3 class="project-title"><a href="https://github.com/Ramanuj-Sarkar/ml-model-monitor">ML Model Monitor</a></h3>
+          <p class="project-desc">Drift detection and retraining for a credit-risk model</p>
+          <div class="project-actions">
+            <a class="project-link" href="https://github.com/Ramanuj-Sarkar/ml-model-monitor">GitHub →</a>
+          </div>
+          <details class="project-details">
+            <summary>Details</summary>
+            <p>Detects drift in a credit-risk model and retrains it, over 44 simulated weeks with three injected kinds of drift. It retrained four times and partly recovered performance after concept drift (AUC about 0.75–0.81, from 0.86 at the start).</p>
+            <p class="project-tools">LightGBM · XGBoost · Evidently · MLflow · Streamlit · GitHub Actions</p>
+          </details>
         </div>
-        <a class="project-link" href="https://github.com/Ramanuj-Sarkar/expkit">View →</a>
-      </div>
+      </article>
     </div>
   </main>
 
